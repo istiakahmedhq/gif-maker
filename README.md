@@ -2,8 +2,16 @@
 
 A free Mac app that turns videos into GIFs. It works offline, and your files never leave your Mac.
 
-**[Download the latest version](https://github.com/istiakahmedhq/gif-maker/releases/latest)** (the `.dmg` file).
-Needs macOS 14 (Sonoma) or newer. Works on Apple Silicon and Intel Macs.
+<p align="center">
+  <a href="https://github.com/istiakahmedhq/gif-maker/releases/latest/download/GIF-Maker.dmg">
+    <img src="https://img.shields.io/badge/Download%20for%20Mac-GIF--Maker.dmg-8B3DD9?style=for-the-badge&logo=apple&logoColor=white" alt="Download GIF Maker for Mac" height="56">
+  </a>
+</p>
+
+<p align="center">
+  <b><a href="https://github.com/istiakahmedhq/gif-maker/releases/latest/download/GIF-Maker.dmg">⬇️ Click here to download GIF Maker</a></b><br>
+  Free · Works offline · macOS 14 (Sonoma) or newer · Apple Silicon and Intel Macs
+</p>
 
 ## Features
 - Drag and drop videos, or pick files or a whole folder. Convert many at once.
@@ -15,7 +23,7 @@ Needs macOS 14 (Sonoma) or newer. Works on Apple Silicon and Intel Macs.
 - Tells you when a new version is out (checks GitHub Releases when it opens).
 
 ## Install
-1. Download `GIF-Maker-x.x.dmg` from [Releases](https://github.com/istiakahmedhq/gif-maker/releases/latest).
+1. [Download GIF-Maker.dmg](https://github.com/istiakahmedhq/gif-maker/releases/latest/download/GIF-Maker.dmg).
 2. Open it and drag **GIF Maker** into **Applications**.
 3. First open only: if macOS blocks it, go to **System Settings > Privacy & Security** and click **Open Anyway**.
    (The app isn't signed with a paid Apple Developer account, so macOS asks you to confirm once.)

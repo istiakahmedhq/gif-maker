@@ -5,8 +5,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 VER="${FFMPEG_VERSION:-9.1}"
 MIN=12.0
-WORK=build/ffmpeg-src
-OUT=vendor/ffmpeg
+# FFmpeg cannot build in a folder path that has spaces, so build in a temp folder
+WORK="${FFMPEG_WORK:-${TMPDIR:-/tmp}/gifmaker-ffmpeg}"
+OUT="$PWD/vendor/ffmpeg"
 mkdir -p "$WORK" "$OUT/bin" "$OUT/licenses"
 
 TARBALL="$WORK/ffmpeg-$VER.tar.xz"
@@ -35,7 +36,7 @@ for ARCH in arm64 x86_64; do
   (cd "$B" && ../src/configure \
       --arch=$ARCH --target-os=darwin --cc="clang -arch $ARCH" \
       --extra-cflags="-mmacosx-version-min=$MIN" --extra-ldflags="-mmacosx-version-min=$MIN" \
-      "${COMMON[@]}" "${EXTRA[@]}" >/dev/null && make -j"$JOBS" ffmpeg ffprobe >/dev/null)
+      "${COMMON[@]}" ${EXTRA[@]+"${EXTRA[@]}"} > configure.log && make -j"$JOBS" ffmpeg ffprobe > make.log 2>&1)
   echo "Built FFmpeg for $ARCH"
 done
 

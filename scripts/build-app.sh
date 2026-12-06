@@ -27,7 +27,10 @@ else
   echo "Note: no bundled FFmpeg (run scripts/build-ffmpeg.sh). The app will use Homebrew's FFmpeg."
 fi
 
-codesign --force --deep -s - "$APP"
+for B in "$APP/Contents/Resources/ffmpeg" "$APP/Contents/Resources/ffprobe"; do
+  [ -f "$B" ] && codesign --force -s - "$B"
+done
+codesign --force -s - "$APP"
 echo "Built $APP (version $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Resources/Info.plist))"
 
 if [ "${1:-}" = "--install" ]; then

@@ -12,5 +12,5 @@ git add -A
 git commit -m "Version $V" || true
 git tag "v$V"
 git push origin HEAD --tags
-gh release create "v$V" "build/GIF-Maker-$V.dmg" --title "GIF Maker $V" --notes "$NOTES"
+gh release create "v$V" "build/GIF-Maker.dmg" --title "GIF Maker $V" --notes "$NOTES"
 echo "Released $V. Everyone will be told about it next time they open GIF Maker."
