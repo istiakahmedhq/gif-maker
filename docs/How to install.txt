@@ -1,0 +1,14 @@
+How to install GIF Maker
+
+1. Drag "GIF Maker" onto the "Applications" folder in this window.
+2. Open your Applications folder and double-click GIF Maker.
+
+The first time you open it, your Mac may say it "can't check it for harmful software".
+That's normal for free apps that aren't from the App Store. To open it anyway:
+  - Open System Settings > Privacy & Security.
+  - Scroll down. Next to "GIF Maker was blocked", click "Open Anyway".
+  - Click "Open Anyway" again and type your Mac password if asked.
+You only need to do this once.
+
+Updates: when a new version is out, GIF Maker tells you when you open it.
+Click "Download Update", open the file, and drag GIF Maker into Applications again (choose Replace).
