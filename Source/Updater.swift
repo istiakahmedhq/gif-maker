@@ -45,7 +45,28 @@ final class Updater {
         var notes: String
     }
 
+    /// Tries the GitHub API first (has release notes). If that fails (for example the
+    /// API's hourly limit), it follows the public "releases/latest" link instead.
     private func fetchLatest() async throws -> Release {
+        if let r = try? await fetchFromAPI() { return r }
+        return try await fetchFromRedirect()
+    }
+
+    private func fetchFromRedirect() async throws -> Release {
+        var req = URLRequest(url: URL(string: "https://github.com/\(Self.repo)/releases/latest")!)
+        req.httpMethod = "HEAD"
+        req.timeoutInterval = 15
+        let (_, resp) = try await URLSession.shared.data(for: req)
+        guard let final = resp.url, final.path.contains("/releases/tag/") else {
+            throw URLError(.badServerResponse)
+        }
+        let tag = final.lastPathComponent.removingPercentEncoding ?? final.lastPathComponent
+        let version = tag.trimmingCharacters(in: CharacterSet(charactersIn: "vV "))
+        let dmg = URL(string: "https://github.com/\(Self.repo)/releases/download/\(tag)/GIF-Maker.dmg")
+        return Release(version: version, page: final, download: dmg, notes: "")
+    }
+
+    private func fetchFromAPI() async throws -> Release {
         var req = URLRequest(url: URL(string: "https://api.github.com/repos/\(Self.repo)/releases/latest")!)
         req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         req.setValue("GIF-Maker-App", forHTTPHeaderField: "User-Agent")
